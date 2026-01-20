@@ -1,0 +1,209 @@
+.redeem-container {
+    margin: 2rem auto;
+    padding: 2.5rem;
+    background: var(--card-background);
+    color: var(--text-dark);
+    max-width: 60rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    width: 90%;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(240, 187, 120, 0.3);
+    backdrop-filter: blur(10px);
+  }
+  
+  .redeem-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  }
+  
+  .redeem-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(240, 187, 120, 0.3);
+    padding-bottom: 1.5rem;
+  }
+  
+  .points-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(45deg, var(--accent-color), var(--accent-hover));
+    border-radius: var(--border-radius);
+    padding: 0.8rem 1.5rem;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+  }
+  
+  .points-display:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .points-value {
+    font-size: 2rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--text-dark);
+  }
+  
+  .points-label {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    opacity: 0.9;
+  }
+  
+  .rewards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  
+  .reward-card {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(240, 187, 120, 0.2);
+    position: relative;
+  }
+  
+  .reward-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .reward-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    z-index: 1;
+  }
+  
+  .reward-image {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    transition: var(--transition);
+  }
+  
+  .reward-card:hover .reward-image {
+    transform: scale(1.05);
+  }
+  
+  .reward-info {
+    padding: 1.5rem;
+  }
+  
+  .reward-info h3 {
+    margin: 0 0 0.8rem 0;
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    font-weight: var(--font-weight-bold);
+  }
+  
+  .reward-description {
+    color: var(--text-dark);
+    opacity: 0.8;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    min-height: 2.8rem;
+  }
+  
+  .reward-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+  }
+  
+  .reward-points {
+    font-weight: var(--font-weight-bold);
+    color: var(--accent-color);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  
+  .reward-points::before {
+    content: '★';
+    font-size: 1.2rem;
+  }
+  
+  .redeem-button {
+    background: linear-gradient(45deg, var(--accent-color), var(--accent-hover));
+    color: var(--text-dark);
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: var(--font-weight-medium);
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .redeem-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+    background: linear-gradient(45deg, var(--accent-hover), var(--accent-color));
+  }
+  
+  .redeem-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: var(--transition-slow);
+  }
+  
+  .redeem-button:hover::before {
+    left: 100%;
+  }
+  
+  .redeem-button.disabled {
+    background: linear-gradient(45deg, #c0c0c0, #a0a0a0);
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  .redeem-status {
+    background: rgba(240, 187, 120, 0.1);
+    border-left: 4px solid var(--accent-color);
+    padding: 1.2rem;
+    margin-bottom: 2rem;
+    border-radius: var(--border-radius-sm);
+    color: var(--text-dark);
+    box-shadow: var(--shadow-sm);
+  }
+  
+  @media (max-width: 768px) {
+    .redeem-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    
+    .rewards-grid {
+      grid-template-columns: 1fr;
+    }
+  }

@@ -1,0 +1,189 @@
+.survey-container {
+    margin-top: 2rem;
+    background-color: var(--card-background);
+    backdrop-filter: blur(5px); /* Frosted glass effect */
+    width: 90vw;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-dark);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(240, 187, 120, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.survey-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+.survey-link-container {
+    margin-top: 3rem;
+}
+
+.survey-link-container .quick-link {
+    display: block;
+    padding: 1rem;
+    background-color: var(--accent-color);
+    border-radius: var(--border-radius);
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: var(--font-weight-medium);
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+}
+
+.survey-link-container .quick-link:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+
+.survey-container h2 {
+    margin-bottom: 1rem;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+.survey-card {
+    background: rgba(245, 236, 213, 0.1);
+    border-radius: var(--border-radius);
+    width: 100%;
+    max-width: 600px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(240, 187, 120, 0.2);
+}
+
+.survey-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.survey-header h3 {
+    font-size: 1.4rem;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+.survey-question label {
+    margin-bottom: 0.8rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-dark);
+}
+
+.survey-select,
+.survey-textarea {
+    width: 100%;
+    padding: 0.7rem;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid rgba(240, 187, 120, 0.3);
+    background-color: rgba(245, 236, 213, 0.1);
+    color: var(--text-dark);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.survey-select:focus,
+.survey-textarea:focus {
+    border-color: var(--accent-color);
+    box-shadow: var(--shadow-sm);
+    outline: none;
+}
+
+.survey-textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.rating-container {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 300px;
+}
+
+.rating-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-color);
+    background-color: transparent;
+    color: var(--text-dark);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.rating-btn:hover {
+    background-color: rgba(240, 187, 120, 0.2);
+    transform: translateY(-2px);
+}
+
+.rating-btn.selected {
+    background-color: var(--accent-color);
+    color: var(--text-dark);
+    font-weight: var(--font-weight-bold);
+}
+
+.survey-submit-btn {
+    display: block;
+    padding: 1rem;
+    background-color: var(--accent-color);
+    border-radius: var(--border-radius);
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: var(--font-weight-medium);
+    transition: var(--transition);
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    border: none;
+    cursor: pointer;
+}
+
+.survey-submit-btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.survey-success {
+    background: rgba(164, 180, 101, 0.1);
+    border: 1px solid var(--success-color);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: var(--shadow);
+}
+
+.survey-success h3 {
+    color: var(--success-color);
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 600px) {
+    .rating-container {
+        max-width: 250px;
+    }
+
+    .rating-btn {
+        width: 35px;
+        height: 35px;
+    }
+}
